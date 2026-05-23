@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Commercial Loan Document Analyzer</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Commercial Loan Document Analyzer</h1>
+    <p class="sub">Upload a financial statement PDF. Claude extracts the figures and computes underwriting metrics.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <form id="upload-form">
+        <label class="field">
+          <span>Financial statement (PDF)</span>
+          <input type="file" id="file" name="file" accept="application/pdf" required />
+        </label>
+
+        <details class="optional">
+          <summary>Optional overrides (use if values aren't in the document)</summary>
+          <div class="grid">
+            <label class="field">
+              <span>Loan amount ($)</span>
+              <input type="number" id="loan_amount" name="loan_amount" min="0" step="any" placeholder="e.g. 1500000" />
+            </label>
+            <label class="field">
+              <span>Property / appraised value ($)</span>
+              <input type="number" id="property_value" name="property_value" min="0" step="any" placeholder="e.g. 2200000" />
+            </label>
+            <label class="field">
+              <span>Annual debt service ($)</span>
+              <input type="number" id="annual_debt_service" name="annual_debt_service" min="0" step="any" placeholder="e.g. 180000" />
+            </label>
+          </div>
+        </details>
+
+        <button id="submit" type="submit">Analyze document</button>
+      </form>
+    </section>
+
+    <section id="status" class="status hidden"></section>
+
+    <section id="results" class="hidden">
+      <div class="card">
+        <h2>Summary</h2>
+        <table id="summary-table">
+          <thead>
+            <tr><th>Metric</th><th>Value</th><th>Source</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Document details</h2>
+        <dl id="doc-details"></dl>
+        <h3>Notes</h3>
+        <p id="doc-notes" class="notes"></p>
+      </div>
+
+      <div class="card">
+        <h2>Raw extracted data</h2>
+        <pre id="raw-json"></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Powered by Anthropic Claude. API key stays server-side.</small>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
